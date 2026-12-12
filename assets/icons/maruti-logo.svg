@@ -1,0 +1,35 @@
+<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="marutiGold" x1="6" y1="3" x2="42" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5CA99" />
+      <stop offset="50%" stop-color="#C5A46D" />
+      <stop offset="100%" stop-color="#8E6E3B" />
+    </linearGradient>
+  </defs>
+  <!-- Outer Obsidian Shield Backing -->
+  <path
+    d="M24 2.5L42 9.5V23C42 34.5 34.2 42.5 24 45.5C13.8 42.5 6 34.5 6 23V9.5L24 2.5Z"
+    fill="#0B0D11"
+    stroke="url(#marutiGold)"
+    stroke-width="1.6"
+  />
+  <!-- Inner Precision Hairline -->
+  <path
+    d="M24 5.5L39 11.4V22.8C39 32.5 32.4 39.4 24 42.1C15.6 39.4 9 32.5 9 22.8V11.4L24 5.5Z"
+    stroke="#C5A46D"
+    stroke-opacity="0.28"
+    stroke-width="0.9"
+  />
+  <!-- Crowned Diamond Apex -->
+  <path d="M24 9.2L26.8 12.6L24 16L21.2 12.6L24 9.2Z" fill="url(#marutiGold)" />
+  <!-- Sculpted Tactical "M" Monogram -->
+  <path
+    d="M14.5 32V17.5L24 26.2L33.5 17.5V32"
+    stroke="#F5F3EE"
+    stroke-width="2.2"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+  <!-- Base Gold Anchor Bar -->
+  <path d="M18.5 35.5H29.5" stroke="url(#marutiGold)" stroke-width="1.5" stroke-linecap="square" />
+</svg>

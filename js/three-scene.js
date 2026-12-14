@@ -216,12 +216,23 @@ export function initHeroThreeScene() {
   };
   window.addEventListener('resize', onResize);
 
-  // Animation Loop
+  // Animation Loop (auto-pauses when #hero is scrolled off-screen for silky-smooth scrolling)
   const clock = new THREE.Clock();
   let rafId = null;
+  let isHeroVisible = true;
+
+  const heroObserver = new IntersectionObserver(
+    (entries) => {
+      isHeroVisible = entries[0]?.isIntersecting ?? true;
+    },
+    { threshold: 0.01 }
+  );
+  heroObserver.observe(heroSection);
 
   const animate = () => {
     rafId = requestAnimationFrame(animate);
+    if (!isHeroVisible) return;
+
     const elapsed = clock.getElapsedTime();
 
     // Smooth mouse damping
@@ -252,6 +263,7 @@ export function initHeroThreeScene() {
   // Clean teardown helper
   return () => {
     if (rafId) cancelAnimationFrame(rafId);
+    heroObserver.disconnect();
     window.removeEventListener('mousemove', onMouseMove);
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', onResize);

@@ -15,14 +15,14 @@ export function initScrollAnimations() {
 
   document.documentElement.classList.add('js-ready');
 
-  // 1. Initialize Lenis Smooth Scrolling (synchronized with GSAP ScrollTrigger)
+  // 1. Initialize Lenis Smooth Scrolling (buttery inertia synchronized with GSAP ScrollTrigger)
   let lenis = null;
   if (!prefersReducedMotion && typeof window.Lenis !== 'undefined') {
     lenis = new window.Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.4,
     });
 
     lenis.on('scroll', ScrollTrigger.update);
@@ -129,20 +129,20 @@ export function initScrollAnimations() {
       });
     });
 
-    // 5b. Section 03: Sticky Stacking Service Cards (1 -> 6 overlap depth)
+    // 5b. Section 03: Sticky Stacking Service Cards (GPU-composited scale + opacity, zero filter repaint)
     const serviceCards = gsap.utils.toArray('.service-showcase');
     serviceCards.forEach((card, idx) => {
       if (idx === serviceCards.length - 1) return;
       const nextCard = serviceCards[idx + 1];
       gsap.to(card, {
-        scale: 0.95,
-        filter: 'brightness(0.6)',
+        scale: 0.96,
+        opacity: 0.52,
         ease: 'none',
         scrollTrigger: {
           trigger: nextCard,
-          start: 'top 80%',
-          end: 'top 20%',
-          scrub: true,
+          start: 'top 82%',
+          end: 'top 22%',
+          scrub: 0.55,
         },
       });
     });
